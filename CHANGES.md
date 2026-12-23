@@ -2,6 +2,9 @@
 
 Unreleased
 
+- Fix the environment variable hint in option error messages when
+  `show_envvar=True` is used with `auto_envvar_prefix`. {issue}`3914`
+
 - The old parser, deprecated in 8.2, is removed. {meth}`Command.parse_args`
   parses arguments directly. {issue}`2205`
 

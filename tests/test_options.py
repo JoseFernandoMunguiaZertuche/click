@@ -1078,6 +1078,30 @@ def test_show_envvar_auto_prefix(runner):
     assert "TEST_ARG1" in result.output
 
 
+def test_show_envvar_auto_prefix_missing_error_hint(runner):
+    @click.command()
+    @click.option("--arg1", show_envvar=True, required=True)
+    def cmd(arg1):
+        pass
+
+    result = runner.invoke(cmd, [], auto_envvar_prefix="TEST")
+    assert result.exit_code == 2
+    assert "Error: Missing option '--arg1' (env var: 'TEST_ARG1')." in result.output
+
+
+def test_show_envvar_auto_prefix_invalid_value_error_hint(runner):
+    @click.command()
+    @click.option("--port", type=int, show_envvar=True)
+    def cmd(port):
+        pass
+
+    result = runner.invoke(
+        cmd, [], auto_envvar_prefix="TEST", env={"TEST_PORT": "not-a-number"}
+    )
+    assert result.exit_code == 2
+    assert "Invalid value for '--port' (env var: 'TEST_PORT'):" in result.output
+
+
 def test_show_envvar_auto_prefix_dash_in_command(runner):
     @click.group()
     def cli():
